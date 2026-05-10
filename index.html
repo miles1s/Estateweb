@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestige Estates — Luxury Property Marketplace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+  <style>
+    :root {
+      --bg-primary:#ffffff;--bg-secondary:#ffffff;--bg-tertiary:#f8fafc;
+      --bg-nav:rgba(255,255,255,0.88);--bg-nav-scrolled:rgba(255,255,255,0.97);
+      --bg-card:#ffffff;--bg-input:#f8fafc;--bg-footer:#0f172a;
+      --bg-hero-overlay:rgba(15,23,42,0.6);--bg-sidebar:#ffffff;
+      --text-primary:#0f172a;--text-secondary:#475569;--text-tertiary:#94a3b8;
+      --accent:#2563eb;--accent-hover:#1d4ed8;--accent-light:#3b82f6;
+      --accent-subtle:#eff6ff;--accent-subtle-border:#bfdbfe;
+      --accent-glow:rgba(37,99,235,0.15);
+      --success:#059669;--success-bg:#ecfdf5;--success-border:#a7f3d0;
+      --danger:#dc2626;--border-primary:#e2e8f0;--border-secondary:#f1f5f9;
+      --shadow-sm:0 1px 3px rgba(0,0,0,0.06);--shadow-md:0 4px 12px rgba(0,0,0,0.07);
+      --shadow-lg:0 10px 30px rgba(0,0,0,0.08);--shadow-xl:0 20px 50px rgba(0,0,0,0.1);
+      --shadow-accent:0 4px 14px rgba(37,99,235,0.3);
+      --radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:20px;--radius-full:9999px;
+      --font-display:'Playfair Display',serif;--font-body:'Inter',sans-serif;
+      --container-max:1280px;--nav-height:64px;--sidebar-width:280px;
+      --theme-tr:background 0.3s ease,color 0.3s ease,border-color 0.3s ease,box-shadow 0.3s ease;
+    }
+    [data-theme="dark"]{
+      --bg-primary:#0f172a;--bg-secondary:#1e293b;--bg-tertiary:#162032;
+      --bg-nav:rgba(15,23,42,0.92);--bg-nav-scrolled:rgba(15,23,42,0.98);
+      --bg-card:#1e293b;--bg-input:#162032;--bg-hero-overlay:rgba(15,23,42,0.7);
+      --bg-sidebar:#1e293b;
+      --text-primary:#f1f5f9;--text-secondary:#94a3b8;--text-tertiary:#64748b;
+      --accent-subtle:rgba(37,99,235,0.12);--accent-subtle-border:rgba(37,99,235,0.25);
+      --success-bg:rgba(5,150,105,0.12);--success-border:rgba(5,150,105,0.25);
+      --border-primary:rgba(51,65,85,0.6);--border-secondary:rgba(51,65,85,0.4);
+      --shadow-sm:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.35);
+      --shadow-lg:0 10px 30px rgba(0,0,0,0.4);--shadow-xl:0 20px 50px rgba(0,0,0,0.5);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-height) + 24px);-webkit-font-smoothing:antialiased}
+    body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);line-height:1.6;overflow-x:hidden;transition:var(--theme-tr)}
+    img{max-width:100%;display:block}a{text-decoration:none;color:inherit}
+    button{border:none;background:none;cursor:pointer;font-family:inherit;color:inherit}
+    input,select,textarea{font-family:inherit;border:none;outline:none;background:none;color:inherit}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+    button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+
+    .page-loader{position:fixed;inset:0;z-index:99999;background:var(--bg-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.4s ease,visibility 0.4s ease}
+    .page-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .loader-logo{font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--accent);letter-spacing:-.02em;margin-bottom:24px;animation:pulse 1.5s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+    .loader-bar{width:160px;height:3px;background:var(--border-primary);border-radius:3px;overflow:hidden}
+    .loader-bar-fill{height:100%;width:0%;background:var(--accent);border-radius:3px;transition:width .3s ease}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .reveal-left{opacity:0;transform:translateX(-24px);transition:opacity .6s ease,transform .6s ease}
+    .reveal-left.visible{opacity:1;transform:translateX(0)}
+    .reveal-right{opacity:0;transform:translateX(24px);transition:opacity .6s ease,transform .6s ease}
+    .reveal-right.visible{opacity:1;transform:translateX(0)}
+    .reveal-scale{opacity:0;transform:scale(.94);transition:opacity .6s ease,transform .6s ease}
+    .reveal-scale.visible{opacity:1;transform:scale(1)}
+    .stagger-1{transition-delay:.04s}.stagger-2{transition-delay:.08s}.stagger-3{transition-delay:.12s}
+    .stagger-4{transition-delay:.16s}.stagger-5{transition-delay:.2s}.stagger-6{transition-delay:.24s}
+    .stagger-7{transition-delay:.28s}.stagger-8{transition-delay:.32s}.stagger-9{transition-delay:.36s}
+    .container{max-width:var(--container-max);margin:0 auto;padding:0 24px}
+
+    /* ========== NAV — Full Business Name ========== */
+    .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-height);z-index:1000;background:var(--bg-nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:var(--theme-tr)}
+    .navbar.scrolled{background:var(--bg-nav-scrolled);box-shadow:var(--shadow-sm);border-bottom-color:var(--border-primary)}
+    .navbar .container{display:flex;align-items:center;justify-content:space-between;height:100%}
+    .nav-logo{display:flex;align-items:center;gap:10px;z-index:1001;text-decoration:none}
+    .nav-logo-icon{width:34px;height:34px;background:var(--accent);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);flex-shrink:0}
+    .nav-logo:hover .nav-logo-icon{transform:rotate(-10deg) scale(1.08)}
+    .nav-logo-text{font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--text-primary);white-space:nowrap;transition:color .3s ease}
+    .nav-logo-text .biz-highlight{color:var(--accent)}
+    .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+    .nav-links a{padding:8px 14px;font-size:14px;font-weight:500;color:var(--text-secondary);border-radius:var(--radius-sm);transition:all .2s ease;position:relative}
+    .nav-links a::after{content:'';position:absolute;bottom:4px;left:50%;width:0;height:2px;background:var(--accent);border-radius:1px;transition:all .25s ease;transform:translateX(-50%)}
+    .nav-links a:hover{color:var(--text-primary)}
+    .nav-links a:hover::after{width:20px}
+    .nav-actions{display:flex;align-items:center;gap:6px;z-index:1001}
+
+    .btn-theme-toggle{width:38px;height:38px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:20px;transition:all .25s ease;position:relative;overflow:hidden}
+    .btn-theme-toggle:hover{color:var(--text-primary);background:var(--bg-tertiary);transform:rotate(15deg)}
+    .btn-theme-toggle:active{transform:rotate(15deg) scale(.92)}
+    .btn-theme-toggle .icon-sun,.btn-theme-toggle .icon-moon{position:absolute;transition:all .4s cubic-bezier(.34,1.56,.64,1)}
+    [data-theme="light"] .icon-sun{opacity:0;transform:rotate(-90deg) scale(.5)}
+    [data-theme="light"] .icon-moon{opacity:1;transform:rotate(0) scale(1)}
+    [data-theme="dark"] .icon-sun{opacity:1;transform:rotate(0) scale(1)}
+    [data-theme="dark"] .icon-moon{opacity:0;transform:rotate(90deg) scale(.5)}
+
+    .btn-nav-cta{padding:9px 20px;font-size:13px;font-weight:600;color:#fff;background:var(--accent);border-radius:var(--radius-sm);transition:all .2s ease;position:relative;overflow:hidden}
+    .btn-nav-cta:hover{background:var(--accent-hover);box-shadow:var(--shadow-accent);transform:translateY(-1px)}
+    .btn-nav-cta:active{transform:translateY(0) scale(.98)}
+    .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.3);transform:scale(0);animation:rippleAnim .6s ease-out;pointer-events:none}
+    @keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+
+    .hamburger{display:none;flex-direction:column;gap:5px;width:22px;cursor:pointer;z-index:1001;padding:6px 0}
+    .hamburger span{display:block;width:100%;height:2px;background:var(--text-primary);border-radius:2px;transition:all .3s ease;transform-origin:center}
+    .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+    .hamburger.active span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+    .mobile-menu{display:none;position:fixed;inset:0;z-index:999;background:var(--bg-primary);padding:calc(var(--nav-height) + 16px) 24px 24px;flex-direction:column;gap:4px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s ease,visibility .3s ease,transform .3s ease}
+    .mobile-menu.open{opacity:1;visibility:visible;transform:translateY(0)}
+    .mobile-menu a{display:flex;align-items:center;gap:12px;padding:14px 16px;font-size:15px;font-weight:500;color:var(--text-secondary);border-radius:var(--radius-md);transition:all .2s ease;transform:translateX(-10px);opacity:0}
+    .mobile-menu.open a{transform:translateX(0);opacity:1}
+    .mobile-menu.open a:nth-child(1){transition-delay:.05s}.mobile-menu.open a:nth-child(2){transition-delay:.1s}
+    .mobile-menu.open a:nth-child(3){transition-delay:.15s}.mobile-menu.open a:nth-child(4){transition-delay:.2s}
+    .mobile-menu a:hover{color:var(--text-primary);background:var(--bg-tertiary)}
+    .mobile-menu a iconify-icon{font-size:20px;color:var(--accent)}
+    .mobile-menu-divider{height:1px;background:var(--border-primary);margin:8px 0}
+
+    /* HERO */
+    .hero{position:relative;min-height:100dvh;display:flex;align-items:center;overflow:hidden;background:#0f172a}
+    .hero-bg{position:absolute;inset:0;z-index:0}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;transform:scale(1.05)}
+    .hero-bg img.loaded{opacity:1;transform:scale(1);transition:opacity 1s ease,transform 10s ease}
+    .hero-overlay{position:absolute;inset:0;background:var(--bg-hero-overlay);z-index:1;transition:background .3s ease}
+    .hero-accent-line{position:absolute;bottom:0;left:0;right:0;height:3px;z-index:3;background:linear-gradient(90deg,transparent,var(--accent),var(--accent-light),var(--accent),transparent);background-size:200% 100%;animation:gradientSlide 3s ease-in-out infinite}
+    @keyframes gradientSlide{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    .hero-content{position:relative;z-index:2;max-width:700px;padding-top:var(--nav-height)}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-full);font-size:12px;font-weight:500;color:rgba(255,255,255,.9);margin-bottom:24px;opacity:0;transform:translateY(16px);animation:fadeUp .7s .2s ease forwards}
+    .hero-badge iconify-icon{color:#93c5fd}
+    .hero-title{font-family:var(--font-display);font-size:clamp(34px,5.5vw,60px);font-weight:600;line-height:1.08;letter-spacing:-.025em;color:#fff;margin-bottom:18px;opacity:0;transform:translateY(20px);animation:fadeUp .8s .35s ease forwards}
+    .hero-title em{font-style:italic;color:#93c5fd}
+    .hero-subtitle{font-size:clamp(15px,1.6vw,17px);font-weight:400;line-height:1.7;color:rgba(255,255,255,.6);margin-bottom:36px;max-width:520px;opacity:0;transform:translateY(20px);animation:fadeUp .8s .5s ease forwards}
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+    .hero-search{opacity:0;transform:translateY(20px);animation:fadeUp .8s .65s ease forwards}
+    .search-bar{display:flex;align-items:stretch;background:#fff;border-radius:var(--radius-xl);overflow:hidden;max-width:640px;box-shadow:0 8px 40px rgba(0,0,0,.2);transition:box-shadow .3s ease}
+    .search-bar:focus-within{box-shadow:0 8px 40px rgba(0,0,0,.25),0 0 0 3px rgba(37,99,235,.15)}
+    .search-field{flex:1;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 18px;border-right:1px solid var(--border-primary)}
+    .search-field:last-of-type{border-right:none}
+    .search-field iconify-icon{font-size:17px;color:var(--text-tertiary);flex-shrink:0}
+    .search-field input,.search-field select{width:100%;padding:12px 0;font-size:14px;color:var(--text-primary)}
+    .search-field input::placeholder{color:var(--text-tertiary)}
+    .search-field select{cursor:pointer;-webkit-appearance:none;appearance:none}
+    .search-field select option{background:#fff;color:var(--text-primary)}
+    .search-btn{display:flex;align-items:center;gap:6px;padding:12px 24px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;flex-shrink:0;transition:all .2s ease;border-radius:0 var(--radius-xl) var(--radius-xl) 0;position:relative;overflow:hidden}
+    .search-btn:hover{background:var(--accent-hover)}
+    .search-btn:active{transform:scale(.98)}
+    .hero-stats{display:flex;gap:40px;margin-top:44px;opacity:0;transform:translateY(16px);animation:fadeUp .8s .8s ease forwards}
+    .hero-stat-value{font-size:28px;font-weight:700;color:#fff;letter-spacing:-.02em}
+    .hero-stat-value span{color:#93c5fd;font-weight:600}
+    .hero-stat-label{font-size:13px;color:rgba(255,255,255,.45);margin-top:2px}
+    .hero-scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp .8s 1.2s ease forwards}
+    .hero-scroll-hint span{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+    .scroll-mouse{width:24px;height:38px;border:2px solid rgba(255,255,255,.25);border-radius:12px;display:flex;justify-content:center;padding-top:8px}
+    .scroll-dot{width:3px;height:8px;background:rgba(255,255,255,.6);border-radius:2px;animation:scrollDot 2s ease-in-out infinite}
+    @keyframes scrollDot{0%{opacity:1;transform:translateY(0)}50%{opacity:.3;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+
+    .section{padding:88px 0;transition:var(--theme-tr)}
+    .section-header{text-align:center;max-width:560px;margin:0 auto 56px}
+    .section-label{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+    .section-title{font-family:var(--font-display);font-size:clamp(26px,3.5vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-bottom:14px}
+    .section-desc{font-size:15px;font-weight:400;color:var(--text-secondary);line-height:1.7}
+
+    /* SIDEBAR LAYOUT */
+    .properties-layout{display:flex;gap:28px;align-items:flex-start}
+    .sidebar{width:var(--sidebar-width);flex-shrink:0;background:var(--bg-sidebar);border:1px solid var(--border-primary);border-radius:var(--radius-lg);padding:24px;position:sticky;top:calc(var(--nav-height) + 24px);max-height:calc(100vh - var(--nav-height) - 48px);overflow-y:auto;transition:var(--theme-tr)}
+    .sidebar::-webkit-scrollbar{width:4px}
+    .sidebar::-webkit-scrollbar-thumb{background:var(--border-primary);border-radius:4px}
+    .sidebar-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+    .sidebar-header h3{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+    .sidebar-header h3 iconify-icon{color:var(--accent);font-size:18px}
+    .sidebar-close{display:none;width:32px;height:32px;border-radius:var(--radius-sm);align-items:center;justify-content:center;font-size:20px;color:var(--text-secondary);transition:all .2s ease}
+    .sidebar-close:hover{background:var(--bg-tertiary);color:var(--text-primary)}
+    .sidebar-section{margin-bottom:24px}
+    .sidebar-section:last-of-type{margin-bottom:0}
+    .sidebar-section h4{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:10px}
+    .sidebar-toggle-group{display:flex;gap:6px;flex-wrap:wrap}
+    .sidebar-toggle-btn{padding:7px 14px;font-size:12px;font-weight:500;color:var(--text-secondary);background:var(--bg-tertiary);border:1px solid var(--border-primary);border-radius:var(--radius-sm);transition:all .2s ease}
+    .sidebar-toggle-btn:hover{color:var(--text-primary);border-color:var(--text-tertiary)}
+    .sidebar-toggle-btn:active{transform:scale(.96)}
+    .sidebar-toggle-btn.active{color:#fff;background:var(--accent);border-color:var(--accent);box-shadow:var(--shadow-accent)}
+    .sidebar-checkboxes{display:flex;flex-direction:column;gap:8px}
+    .sidebar-checkboxes label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--text-secondary);cursor:pointer;padding:6px 8px;border-radius:var(--radius-sm);transition:all .15s ease}
+    .sidebar-checkboxes label:hover{background:var(--bg-tertiary);color:var(--text-primary)}
+    .sidebar-checkboxes input[type="checkbox"]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+    .sidebar-select{width:100%;padding:10px 14px;font-size:13px;font-weight:500;background:var(--bg-input);border:1px solid var(--border-primary);border-radius:var(--radius-sm);color:var(--text-primary);cursor:pointer;transition:all .2s ease;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%2394a3b8' d='m12 15.4l-6-6L7.4 8l4.6 4.6L16.6 8L18 9.4z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+    .sidebar-select:hover{border-color:var(--text-tertiary)}
+    .sidebar-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+    .sidebar-select option{background:var(--bg-secondary);color:var(--text-primary)}
+    .sidebar-divider{height:1px;background:var(--border-secondary);margin:20px 0}
+    .sidebar-reset{width:100%;padding:10px;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-subtle);border:1px solid var(--accent-subtle-border);border-radius:var(--radius-sm);transition:all .2s ease;margin-top:8px}
+    .sidebar-reset:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .sidebar-reset:active{transform:scale(.98)}
+
+    .properties-main{flex:1;min-width:0}
+    .properties-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+    .btn-filter-mobile{display:none;align-items:center;gap:6px;padding:9px 16px;font-size:13px;font-weight:600;background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-sm);color:var(--text-primary);transition:all .2s ease}
+    .btn-filter-mobile iconify-icon{font-size:16px;color:var(--accent)}
+    .filter-results-count{font-size:14px;color:var(--text-tertiary);font-weight:500}
+    .filter-results-count strong{color:var(--text-primary);font-weight:700}
+
+    .sidebar-overlay{display:none;position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s ease;backdrop-filter:blur(4px)}
+    .sidebar-overlay.show{opacity:1}
+
+    .properties-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .property-card{background:var(--bg-card);border:1px solid var(--border-primary);border-radius:var(--radius-lg);overflow:hidden;transition:all .35s cubic-bezier(.16,1,.3,1);cursor:pointer}
+    .property-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+    .property-card:hover .property-image img{transform:scale(1.06)}
+    .property-card:hover .property-favorite{opacity:1;transform:scale(1)}
+    .property-card:active{transform:translateY(-2px) scale(.99)}
+    .property-image{position:relative;height:200px;overflow:hidden;background:var(--bg-tertiary)}
+    .property-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .4s ease;opacity:0}
+    .property-image img.loaded{opacity:1}
+    .property-badges{position:absolute;top:12px;left:12px;display:flex;gap:6px;z-index:2}
+    .property-badge{padding:4px 10px;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:var(--radius-sm)}
+    .property-badge-sale{background:var(--accent);color:#fff}
+    .property-badge-rent{background:var(--success);color:#fff}
+    .property-badge-featured{background:rgba(255,255,255,.92);color:var(--text-primary);border:1px solid var(--border-primary)}
+    [data-theme="dark"] .property-badge-featured{background:rgba(30,41,59,.92);color:#f1f5f9;border-color:#334155}
+    .property-favorite{position:absolute;top:12px;right:12px;width:34px;height:34px;background:rgba(255,255,255,.92);border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;color:var(--text-tertiary);font-size:16px;z-index:2;transition:all .25s cubic-bezier(.34,1.56,.64,1);opacity:0;transform:scale(.7);box-shadow:var(--shadow-sm)}
+    [data-theme="dark"] .property-favorite{background:rgba(30,41,59,.92)}
+    .property-favorite:hover{color:var(--danger);transform:scale(1.15) !important}
+    .property-favorite.liked{opacity:1;transform:scale(1);color:var(--danger)}
+    .property-favorite.liked iconify-icon{animation:heartPop .4s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes heartPop{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+    .property-content{padding:16px 18px 18px}
+    .property-price{font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--text-primary);margin-bottom:4px}
+    .property-price span{font-size:13px;font-weight:400;color:var(--text-tertiary)}
+    .property-location{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--text-secondary);margin-bottom:12px}
+    .property-location iconify-icon{font-size:14px;color:var(--accent);flex-shrink:0}
+    .property-divider{height:1px;background:var(--border-secondary);margin-bottom:12px}
+    .property-features{display:flex;align-items:center;gap:14px}
+    .property-feature{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-tertiary);font-weight:500}
+    .property-feature iconify-icon{font-size:15px;color:var(--text-secondary);transition:color .2s ease}
+    .property-card:hover .property-feature iconify-icon{color:var(--accent)}
+    .no-results{grid-column:1/-1;text-align:center;padding:72px 24px}
+    .no-results iconify-icon{font-size:40px;color:var(--text-tertiary);margin-bottom:12px;display:block}
+    .no-results p{font-size:15px;color:var(--text-secondary)}
+
+    @keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+    .skeleton-card{background:var(--bg-card);border:1px solid var(--border-primary);border-radius:var(--radius-lg);overflow:hidden}
+    .skeleton-img{height:200px;background:linear-gradient(90deg,var(--bg-tertiary) 0px,var(--border-secondary) 40px,var(--bg-tertiary) 80px);background-size:800px 100%;animation:shimmer 1.5s infinite linear}
+    .skeleton-content{padding:16px 18px 18px}
+    .skeleton-line{height:14px;border-radius:4px;background:linear-gradient(90deg,var(--bg-tertiary) 0px,var(--border-secondary) 40px,var(--bg-tertiary) 80px);background-size:800px 100%;animation:shimmer 1.5s infinite linear;margin-bottom:10px}
+    .skeleton-line.w-50{width:50%;height:20px}.skeleton-line.w-75{width:75%}.skeleton-line.w-35{width:35%;height:10px;margin-top:16px}
+
+    .features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .feature-card{padding:32px 24px;background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-lg);text-align:center;transition:all .3s ease}
+    .feature-card:hover{border-color:var(--accent-subtle-border);box-shadow:var(--shadow-md);transform:translateY(-3px)}
+    .feature-icon{width:48px;height:48px;margin:0 auto 18px;background:var(--accent-subtle);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--accent);transition:all .35s cubic-bezier(.34,1.56,.64,1)}
+    .feature-card:hover .feature-icon{background:var(--accent);color:#fff;box-shadow:var(--shadow-accent);transform:scale(1.08) rotate(-3deg)}
+    .feature-title{font-size:15px;font-weight:600;margin-bottom:6px}
+    .feature-desc{font-size:13px;font-weight:400;color:var(--text-secondary);line-height:1.6}
+
+    .cta-section{padding:0}
+    .cta-banner{position:relative;border-radius:var(--radius-xl);overflow:hidden;min-height:380px;display:flex;align-items:center;background:var(--accent)}
+    .cta-banner-bg{position:absolute;inset:0}
+    .cta-banner-bg img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease;mix-blend-mode:multiply}
+    .cta-banner-bg img.loaded{opacity:.2}
+    [data-theme="dark"] .cta-banner-bg img.loaded{opacity:.12}
+    .cta-banner-content{position:relative;z-index:2;padding:56px;max-width:520px}
+    .cta-banner .section-label{color:rgba(255,255,255,.75)}
+    .cta-banner-title{font-family:var(--font-display);font-size:clamp(24px,3vw,34px);font-weight:600;color:#fff;letter-spacing:-.02em;line-height:1.2;margin-bottom:14px}
+    .cta-banner-desc{font-size:15px;font-weight:400;color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:28px}
+    .cta-buttons{display:flex;gap:10px;flex-wrap:wrap}
+    .btn-white{display:inline-flex;align-items:center;gap:6px;padding:12px 24px;font-size:14px;font-weight:600;color:var(--accent);background:#fff;border-radius:var(--radius-sm);transition:all .2s ease;position:relative;overflow:hidden}
+    .btn-white:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+    .btn-white:active{transform:translateY(0) scale(.98)}
+    .btn-outline-white{display:inline-flex;align-items:center;gap:6px;padding:12px 24px;font-size:14px;font-weight:600;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:var(--radius-sm);transition:all .2s ease}
+    .btn-outline-white:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+    .contact-info .section-label{text-align:left}
+    .contact-info .section-title{text-align:left;margin-bottom:16px}
+    .contact-info .section-desc{text-align:left;margin-bottom:32px}
+    .contact-details{display:flex;flex-direction:column;gap:18px;margin-bottom:32px}
+    .contact-detail{display:flex;align-items:center;gap:14px;padding:12px;border-radius:var(--radius-md);transition:background .2s ease;cursor:default}
+    .contact-detail:hover{background:var(--accent-subtle)}
+    .contact-detail-icon{width:44px;height:44px;background:var(--accent-subtle);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--accent);flex-shrink:0;transition:all .3s ease}
+    .contact-detail:hover .contact-detail-icon{background:var(--accent);color:#fff;transform:scale(1.05)}
+    .contact-detail-text{font-size:14px;color:var(--text-secondary);line-height:1.5}
+    .contact-detail-text strong{display:block;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:1px}
+    .contact-buttons{display:flex;gap:10px;flex-wrap:wrap}
+    .btn-whatsapp{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-size:14px;font-weight:600;color:#fff;background:#25D366;border-radius:var(--radius-sm);transition:all .2s ease;position:relative;overflow:hidden}
+    .btn-whatsapp:hover{background:#1da851;transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,211,102,.3)}
+    .btn-whatsapp:active{transform:translateY(0) scale(.98)}
+    .btn-email{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-size:14px;font-weight:600;color:var(--text-primary);background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-sm);transition:all .2s ease}
+    .btn-email:hover{border-color:var(--text-tertiary);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+    .btn-email:active{transform:translateY(0) scale(.98)}
+    .contact-form-card{background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-lg);padding:32px}
+    .contact-form-card h3{font-size:20px;font-weight:600;margin-bottom:24px}
+    .form-group{margin-bottom:16px}
+    .form-group label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px}
+    .form-input{width:100%;padding:12px 14px;font-size:14px;background:var(--bg-input);border:1px solid var(--border-primary);border-radius:var(--radius-sm);transition:all .2s ease;color:var(--text-primary)}
+    .form-input:hover{border-color:var(--text-tertiary)}
+    .form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);background:var(--bg-primary)}
+    .form-input::placeholder{color:var(--text-tertiary)}
+    textarea.form-input{resize:vertical;min-height:90px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .btn-submit{width:100%;padding:14px;font-size:14px;font-weight:600;color:#fff;background:var(--accent);border-radius:var(--radius-sm);transition:all .2s ease;position:relative;overflow:hidden}
+    .btn-submit:hover{background:var(--accent-hover);box-shadow:var(--shadow-accent)}
+    .btn-submit:active{transform:scale(.99)}
+    .btn-submit.sending{pointer-events:none;opacity:.7}
+    .btn-submit .btn-text{transition:opacity .2s ease}
+    .btn-submit .btn-loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s ease}
+    .btn-submit.sending .btn-text{opacity:0}
+    .btn-submit.sending .btn-loader{opacity:1}
+    .spinner{width:20px;height:20px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .form-toast{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--success-bg);border:1px solid var(--success-border);border-radius:var(--radius-sm);font-size:13px;font-weight:500;color:var(--success);margin-top:14px;opacity:0;transform:translateY(-8px);animation:toastIn .3s ease forwards}
+    .form-toast.hide{animation:toastOut .3s ease forwards}
+    @keyframes toastIn{to{opacity:1;transform:translateY(0)}}
+    @keyframes toastOut{to{opacity:0;transform:translateY(-8px)}}
+
+    .footer{background:var(--bg-footer);color:rgba(255,255,255,.6);padding-top:72px;transition:background .3s ease}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .footer-brand{max-width:280px}
+    .footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+    .footer-logo-icon{width:32px;height:32px;background:var(--accent);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+    .footer-logo-text{font-family:var(--font-display);font-size:18px;font-weight:600;color:#fff}
+    .footer-logo-text .biz-highlight{color:#93c5fd}
+    .footer-brand p{font-size:14px;line-height:1.7;margin-bottom:20px}
+    .footer-socials{display:flex;gap:8px}
+    .footer-social{width:36px;height:36px;border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:16px;color:rgba(255,255,255,.5);transition:all .25s ease}
+    .footer-social:hover{border-color:var(--accent);color:var(--accent);background:rgba(37,99,235,.1);transform:translateY(-2px)}
+    .footer-col h4{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .footer-col ul a{font-size:14px;color:rgba(255,255,255,.5);transition:all .2s ease}
+    .footer-col ul a:hover{color:#fff;padding-left:4px}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:24px 0;font-size:13px;color:rgba(255,255,255,.35)}
+    .footer-bottom-links{display:flex;gap:20px}
+    .footer-bottom-links a{color:rgba(255,255,255,.35);transition:color .2s ease}
+    .footer-bottom-links a:hover{color:rgba(255,255,255,.7)}
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;background:var(--accent);color:#fff;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:18px;z-index:900;opacity:0;visibility:hidden;transform:translateY(16px);transition:all .3s ease;box-shadow:var(--shadow-accent)}
+    .scroll-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+    .scroll-top:hover{background:var(--accent-hover);transform:translateY(-3px)}
+    .scroll-top:active{transform:translateY(-1px) scale(.95)}
+    .global-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);padding:14px 24px;background:var(--text-primary);color:var(--bg-primary);border-radius:var(--radius-md);font-size:14px;font-weight:500;z-index:9998;opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow-xl);display:flex;align-items:center;gap:8px;max-width:calc(100vw - 48px);white-space:nowrap}
+    .global-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    .active-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+    .active-filter-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;font-size:11px;font-weight:600;background:var(--accent-subtle);color:var(--accent);border:1px solid var(--accent-subtle-border);border-radius:var(--radius-full);transition:all .15s ease}
+    .active-filter-tag button{font-size:14px;line-height:1;color:var(--accent);opacity:.6;transition:opacity .15s ease}
+    .active-filter-tag button:hover{opacity:1}
+    .active-filter-tag:active{transform:scale(.95)}
+
+    @media(max-width:1024px){
+      .properties-grid{grid-template-columns:repeat(2,1fr)}
+      .features-grid{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+    }
+    @media(max-width:860px){
+      .sidebar{position:fixed;top:0;left:0;bottom:0;z-index:999;border-radius:0;border-left:none;transform:translateX(-100%);transition:transform .35s cubic-bezier(.16,1,.3,1),var(--theme-tr);max-height:100vh;box-shadow:none}
+      .sidebar.open{transform:translateX(0);box-shadow:var(--shadow-xl)}
+      .sidebar-close{display:flex}
+      .sidebar-overlay.show{display:block}
+      .btn-filter-mobile{display:inline-flex}
+      .nav-links,.btn-nav-cta{display:none}
+      .hamburger{display:flex}
+      .mobile-menu{display:flex}
+      .hero-stats{gap:24px}
+      .hero-stat-value{font-size:24px}
+      .hero-scroll-hint{display:none}
+      .features-grid{grid-template-columns:1fr;gap:12px}
+      .contact-grid{grid-template-columns:1fr;gap:32px}
+      .form-row{grid-template-columns:1fr;gap:0}
+      .footer-grid{grid-template-columns:1fr;gap:28px}
+      .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+      .cta-banner{min-height:320px}
+      .cta-banner-content{padding:36px 24px}
+      .cta-buttons,.contact-buttons{flex-direction:column}
+      .btn-white,.btn-outline-white,.btn-whatsapp,.btn-email{justify-content:center}
+    }
+    @media(max-width:600px){
+      .properties-grid{grid-template-columns:1fr;gap:16px}
+      .search-bar{flex-direction:column;border-radius:var(--radius-lg);max-width:100%}
+      .search-field{border-right:none;border-bottom:1px solid var(--border-primary);padding:2px 14px}
+      .search-field:last-of-type{border-bottom:none}
+      .search-btn{justify-content:center;padding:14px;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+      .hero-stats{flex-direction:column;gap:14px}
+      .container{padding:0 16px}
+      .contact-form-card{padding:24px}
+      .scroll-top{bottom:16px;right:16px}
+      /* Slightly smaller logo text on very small screens */
+      .nav-logo-text{font-size:16px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+
+<div class="page-loader" id="pageLoader">
+  <div class="loader-logo">Prestige Estates</div>
+  <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+</div>
+<div class="global-toast" id="globalToast"></div>
+
+<!-- ========== NAV — Full Business Name ========== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#" class="nav-logo" aria-label="Prestige Estates — Home">
+      <div class="nav-logo-icon"><iconify-icon icon="solar:home-2-bold"></iconify-icon></div>
+      <span class="nav-logo-text"><span class="biz-highlight">Prestige</span> Estates</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#properties">Properties</a></li>
+      <li><a href="#features">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <iconify-icon icon="solar:moon-bold-duotone" class="icon-moon"></iconify-icon>
+        <iconify-icon icon="solar:sun-bold-duotone" class="icon-sun"></iconify-icon>
+      </button>
+      <a href="#contact" class="btn-nav-cta">List Property</a>
+      <div class="hamburger" id="hamburger" role="button" aria-label="Open menu" aria-expanded="false" tabindex="0"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" class="mobile-link" style="pointer-events:none;opacity:.5;font-weight:700;margin-bottom:4px"><iconify-icon icon="solar:home-2-bold-duotone"></iconify-icon><span>Prestige Estates</span></a>
+  <div class="mobile-menu-divider"></div>
+  <a href="#properties" class="mobile-link"><iconify-icon icon="solar:buildings-3-bold-duotone"></iconify-icon>Properties</a>
+  <a href="#features" class="mobile-link"><iconify-icon icon="solar:shield-check-bold-duotone"></iconify-icon>Services</a>
+  <a href="#about" class="mobile-link"><iconify-icon icon="solar:info-circle-bold-duotone"></iconify-icon>About</a>
+  <a href="#contact" class="mobile-link"><iconify-icon icon="solar:letter-bold-duotone"></iconify-icon>Contact</a>
+  <div class="mobile-menu-divider"></div>
+  <a href="#contact" class="btn-nav-cta mobile-link">List Your Property</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=800&fit=crop&q=80" alt="Luxury Property" id="heroImg">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-accent-line"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge"><iconify-icon icon="solar:verified-check-bold" style="font-size:14px"></iconify-icon>Trusted by 10,000+ homeowners</div>
+      <h1 class="hero-title">Find Your Next<br><em>Dream Home</em></h1>
+      <p class="hero-subtitle">Search thousands of premium listings across Nigeria. From luxury villas to modern apartments.</p>
+      <div class="hero-search">
+        <div class="search-bar">
+          <div class="search-field"><iconify-icon icon="solar:map-point-linear"></iconify-icon><input type="text" id="searchLocation" placeholder="Lagos, Abuja, Port Harcourt..." aria-label="Search by location"></div>
+          <div class="search-field"><iconify-icon icon="solar:home-2-linear"></iconify-icon><select id="searchType" aria-label="Property type"><option value="">All Types</option><option value="Villa">Villa</option><option value="Apartment">Apartment</option><option value="Penthouse">Penthouse</option><option value="Estate">Estate</option><option value="Condo">Condo</option></select></div>
+          <div class="search-field"><iconify-icon icon="solar:tag-price-linear"></iconify-icon><select id="searchPrice" aria-label="Price range"><option value="">Any Price</option><option value="0-200000000">Under ₦200M</option><option value="200000000-500000000">₦200M – ₦500M</option><option value="500000000-1000000000">₦500M – ₦1B</option><option value="1000000000-999999999999">₦1B+</option></select></div>
+          <button class="search-btn" id="searchBtn"><iconify-icon icon="solar:magnifer-linear"></iconify-icon>Search</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-value" data-target="2400">0<span>+</span></div><div class="hero-stat-label">Listings</div></div>
+        <div><div class="hero-stat-value" data-target="98">0<span>%</span></div><div class="hero-stat-label">Satisfaction</div></div>
+        <div><div class="hero-stat-value" data-target="4.2" data-prefix="₦" data-suffix="B">0<span>B</span></div><div class="hero-stat-label">Sold</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint"><div class="scroll-mouse"><div class="scroll-dot"></div></div><span>Scroll</span></div>
+</section>
+
+<!-- PROPERTIES -->
+<section class="section" id="properties" style="background:var(--bg-tertiary)">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Featured Listings</div>
+      <h2 class="section-title">Exceptional Properties</h2>
+      <p class="section-desc">Hand-picked residences across Nigeria's most prestigious neighborhoods.</p>
+    </div>
+    <div class="properties-layout reveal">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h3><iconify-icon icon="solar:filter-bold-duotone"></iconify-icon>Filters</h3>
+          <button class="sidebar-close" id="sidebarClose" aria-label="Close filters"><iconify-icon icon="solar:close-circle-linear"></iconify-icon></button>
+        </div>
+        <div class="sidebar-section"><h4>Status</h4><div class="sidebar-toggle-group" id="statusGroup"><button class="sidebar-toggle-btn active" data-status="all">All</button><button class="sidebar-toggle-btn" data-status="sale">For Sale</button><button class="sidebar-toggle-btn" data-status="rent">For Rent</button></div></div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section"><h4>Property Type</h4><div class="sidebar-checkboxes" id="typeCheckboxes"><label><input type="checkbox" value="Villa">Villa</label><label><input type="checkbox" value="Apartment">Apartment</label><label><input type="checkbox" value="Penthouse">Penthouse</label><label><input type="checkbox" value="Estate">Estate</label><label><input type="checkbox" value="Condo">Condo</label></div></div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section"><h4>Price Range</h4><select class="sidebar-select" id="sidebarPrice"><option value="">Any Price</option><option value="0-200000000">Under ₦200M</option><option value="200000000-500000000">₦200M – ₦500M</option><option value="500000000-1000000000">₦500M – ₦1B</option><option value="1000000000-999999999999">₦1B+</option></select></div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section"><h4>Bedrooms</h4><div class="sidebar-toggle-group" id="bedsGroup"><button class="sidebar-toggle-btn active" data-beds="0">Any</button><button class="sidebar-toggle-btn" data-beds="1">1+</button><button class="sidebar-toggle-btn" data-beds="2">2+</button><button class="sidebar-toggle-btn" data-beds="3">3+</button><button class="sidebar-toggle-btn" data-beds="4">4+</button><button class="sidebar-toggle-btn" data-beds="5">5+</button></div></div>
+        <div class="sidebar-divider"></div>
+        <button class="sidebar-reset" id="sidebarReset"><iconify-icon icon="solar:restart-linear" style="font-size:14px;margin-right:4px"></iconify-icon>Clear All Filters</button>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+      <div class="properties-main">
+        <div class="properties-topbar">
+          <button class="btn-filter-mobile" id="btnFilterMobile"><iconify-icon icon="solar:filter-bold-duotone"></iconify-icon>Filters</button>
+          <div class="filter-results-count" id="filterResults"><strong>9</strong> properties found</div>
+        </div>
+        <div class="active-filters" id="activeFilters"></div>
+        <div class="properties-grid" id="propertiesGrid" role="list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header reveal"><div class="section-label">Why Prestige</div><h2 class="section-title">Built for Serious Buyers</h2><p class="section-desc">Everything you need to find, evaluate, and close on your next property.</p></div>
+    <div class="features-grid">
+      <div class="feature-card reveal stagger-1"><div class="feature-icon"><iconify-icon icon="solar:shield-check-bold-duotone"></iconify-icon></div><h3 class="feature-title">Verified Listings</h3><p class="feature-desc">Every property is personally inspected and documented by our team.</p></div>
+      <div class="feature-card reveal stagger-2"><div class="feature-icon"><iconify-icon icon="solar:lock-keyhole-bold-duotone"></iconify-icon></div><h3 class="feature-title">Secure Deals</h3><p class="feature-desc">End-to-end encrypted transactions with escrow protection built in.</p></div>
+      <div class="feature-card reveal stagger-3"><div class="feature-icon"><iconify-icon icon="solar:users-group-rounded-bold-duotone"></iconify-icon></div><h3 class="feature-title">Expert Agents</h3><p class="feature-desc">Local specialists with an average of 12 years experience.</p></div>
+      <div class="feature-card reveal stagger-4"><div class="feature-icon"><iconify-icon icon="solar:chart-2-bold-duotone"></iconify-icon></div><h3 class="feature-title">Market Insights</h3><p class="feature-desc">Real-time analytics and trends to help you make informed decisions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-section" id="about">
+  <div class="container">
+    <div class="cta-banner reveal-scale">
+      <div class="cta-banner-bg"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&h=500&fit=crop&q=80" alt="" class="lazy-cta"></div>
+      <div class="cta-banner-content">
+        <div class="section-label">List With Us</div>
+        <h2 class="cta-banner-title">Ready to Sell? Get a Free Valuation</h2>
+        <p class="cta-banner-desc">Join thousands of homeowners who trust Prestige Estates to connect them with qualified buyers.</p>
+        <div class="cta-buttons">
+          <a href="#contact" class="btn-white"><iconify-icon icon="solar:arrow-right-linear"></iconify-icon>Get Started</a>
+          <a href="#properties" class="btn-outline-white">Browse Listings</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="section-label">Contact Us</div>
+        <h2 class="section-title">Let's Talk Real Estate</h2>
+        <p class="section-desc">Whether buying, selling, or renting — our team is here every step of the way.</p>
+        <div class="contact-details">
+          <div class="contact-detail"><div class="contact-detail-icon"><iconify-icon icon="solar:phone-calling-bold-duotone"></iconify-icon></div><div class="contact-detail-text"><strong>Phone</strong>+234 (1) 234-5678</div></div>
+          <div class="contact-detail"><div class="contact-detail-icon"><iconify-icon icon="solar:letter-bold-duotone"></iconify-icon></div><div class="contact-detail-text"><strong>Email</strong>hello@prestige-estates.ng</div></div>
+          <div class="contact-detail"><div class="contact-detail-icon"><iconify-icon icon="solar:map-point-bold-duotone"></iconify-icon></div><div class="contact-detail-text"><strong>Office</strong>12A Ozumba Mbadiwe Ave, Victoria Island, Lagos</div></div>
+        </div>
+        <div class="contact-buttons">
+          <a href="https://wa.me/2341234567890?text=Hi%2C%20I%27m%20interested%20in%20a%20property" target="_blank" rel="noopener" class="btn-whatsapp"><iconify-icon icon="mdi:whatsapp"></iconify-icon>WhatsApp</a>
+          <a href="mailto:hello@prestige-estates.ng" class="btn-email"><iconify-icon icon="solar:letter-bold-duotone"></iconify-icon>Email Us</a>
+        </div>
+      </div>
+      <div class="contact-form-card reveal-right">
+        <h3>Send a Message</h3>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="formName">Name</label><input type="text" id="formName" class="form-input" placeholder="John Doe" required autocomplete="name"></div>
+            <div class="form-group"><label for="formPhone">Phone</label><input type="tel" id="formPhone" class="form-input" placeholder="+234 801 234 5678" autocomplete="tel"></div>
+          </div>
+          <div class="form-group"><label for="formEmail">Email</label><input type="email" id="formEmail" class="form-input" placeholder="john@example.com" required autocomplete="email"></div>
+          <div class="form-group"><label for="formInterest">Interested In</label><select id="formInterest" class="form-input"><option value="">Select an option</option><option value="buying">Buying</option><option value="selling">Selling</option><option value="renting">Renting</option><option value="valuation">Free Valuation</option></select></div>
+          <div class="form-group"><label for="formMessage">Message</label><textarea id="formMessage" class="form-input" placeholder="Tell us what you're looking for..." rows="4"></textarea></div>
+          <button type="submit" class="btn-submit" id="btnSubmit"><span class="btn-text">Send Message</span><span class="btn-loader"><span class="spinner"></span></span></button>
+          <div id="formToast"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER — Full Business Name -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><iconify-icon icon="solar:home-2-bold"></iconify-icon></div>
+          <span class="footer-logo-text"><span class="biz-highlight">Prestige</span> Estates</span>
+        </div>
+        <p>Nigeria's premier luxury property marketplace. Trusted by homeowners since 2012.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Instagram"><iconify-icon icon="mdi:instagram"></iconify-icon></a>
+          <a href="#" class="footer-social" aria-label="Facebook"><iconify-icon icon="mdi:facebook"></iconify-icon></a>
+          <a href="#" class="footer-social" aria-label="LinkedIn"><iconify-icon icon="mdi:linkedin"></iconify-icon></a>
+          <a href="#" class="footer-social" aria-label="X"><iconify-icon icon="ri:twitter-x-fill"></iconify-icon></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Properties</h4><ul><li><a href="#">For Sale</a></li><li><a href="#">For Rent</a></li><li><a href="#">New Builds</a></li><li><a href="#">Commercial</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Reviews</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Prestige Estates. All rights reserved.</span>
+      <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Sitemap</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><iconify-icon icon="solar:arrow-up-linear"></iconify-icon></button>
+
+<script>
+const properties=[
+  {id:1,title:"5-Bed Luxury Villa",price:850000000,priceLabel:"₦850,000,000",pricePeriod:"",location:"Lekki Phase 1, Lagos",type:"Villa",status:"sale",beds:5,baths:6,sqft:"6,200",featured:true,image:"https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&h=400&fit=crop&q=80"},
+  {id:2,title:"Sky Penthouse Suite",price:45000000,priceLabel:"₦45,000,000",pricePeriod:"/mo",location:"Victoria Island, Lagos",type:"Penthouse",status:"rent",beds:3,baths:3,sqft:"3,400",featured:false,image:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop&q=80"},
+  {id:3,title:"Ikoyi Mansion",price:1200000000,priceLabel:"₦1,200,000,000",pricePeriod:"",location:"Ikoyi, Lagos",type:"Estate",status:"sale",beds:7,baths:9,sqft:"12,500",featured:true,image:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop&q=80"},
+  {id:4,title:"Modern 2-Bed Loft",price:180000000,priceLabel:"₦180,000,000",pricePeriod:"",location:"Lagos Island, Lagos",type:"Apartment",status:"sale",beds:2,baths:2,sqft:"1,800",featured:false,image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&h=400&fit=crop&q=80"},
+  {id:5,title:"Waterfront Condo",price:25000000,priceLabel:"₦25,000,000",pricePeriod:"/mo",location:"Lekki Phase 2, Lagos",type:"Condo",status:"rent",beds:2,baths:2,sqft:"1,500",featured:false,image:"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&h=400&fit=crop&q=80"},
+  {id:6,title:"Asokoro Grand Villa",price:650000000,priceLabel:"₦650,000,000",pricePeriod:"",location:"Asokoro, Abuja",type:"Villa",status:"sale",beds:4,baths:5,sqft:"5,100",featured:false,image:"https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=600&h=400&fit=crop&q=80"},
+  {id:7,title:"Maitama Penthouse",price:1500000000,priceLabel:"₦1,500,000,000",pricePeriod:"",location:"Maitama, Abuja",type:"Penthouse",status:"sale",beds:4,baths:5,sqft:"7,800",featured:true,image:"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&h=400&fit=crop&q=80"},
+  {id:8,title:"Garden Apartment",price:15000000,priceLabel:"₦15,000,000",pricePeriod:"/mo",location:"Yaba, Lagos",type:"Apartment",status:"rent",beds:1,baths:1,sqft:"950",featured:false,image:"https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&h=400&fit=crop&q=80"},
+  {id:9,title:"Jabi Lake Estate",price:950000000,priceLabel:"₦950,000,000",pricePeriod:"",location:"Jabi, Abuja",type:"Estate",status:"sale",beds:6,baths:7,sqft:"9,300",featured:false,image:"https://images.unsplash.com/photo-1600573472591-ee6981cf81d2?w=600&h=400&fit=crop&q=80"}
+];
+
+const loaderFill=document.getElementById('loaderFill');const pageLoader=document.getElementById('pageLoader');
+function setProgress(p){loaderFill.style.width=Math.min(p,100)+'%'}setProgress(20);
+const grid=document.getElementById('propertiesGrid');const filterResultsEl=document.getElementById('filterResults');const activeFiltersEl=document.getElementById('activeFilters');
+function renderSkeletons(n=4){grid.innerHTML=Array.from({length:n},()=>`<div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-content"><div class="skeleton-line w-50"></div><div class="skeleton-line w-75"></div><div class="skeleton-line w-35"></div></div></div>`).join('')}
+renderSkeletons(4);
+
+let filterState={status:'all',types:[],price:'',beds:0,location:'',searchType:'',searchPrice:''};
+
+function renderProperties(data){
+  if(!data.length){grid.innerHTML='<div class="no-results"><iconify-icon icon="solar:buildings-3-bold-duotone"></iconify-icon><p>No properties match your filters.</p></div>';filterResultsEl.innerHTML='<strong>0</strong> properties found';return}
+  grid.innerHTML=data.map((p,i)=>`<div class="property-card reveal stagger-${(i%9)+1}" role="listitem" tabindex="0" aria-label="${p.title}, ${p.priceLabel}${p.pricePeriod}, ${p.location}"><div class="property-image"><img data-src="${p.image}" alt="${p.title}" class="lazy-card"><div class="property-badges"><span class="property-badge ${p.status==='sale'?'property-badge-sale':'property-badge-rent'}">${p.status==='sale'?'For Sale':'For Rent'}</span>${p.featured?'<span class="property-badge property-badge-featured">Featured</span>':''}</div><button class="property-favorite" aria-label="Add to favorites" onclick="toggleFav(event,this)"><iconify-icon icon="solar:heart-linear"></iconify-icon></button></div><div class="property-content"><div class="property-price">${p.priceLabel}${p.pricePeriod?`<span>${p.pricePeriod}</span>`:''}</div><div class="property-location"><iconify-icon icon="solar:map-point-linear"></iconify-icon>${p.location}</div><div class="property-divider"></div><div class="property-features"><div class="property-feature"><iconify-icon icon="solar:bed-bold-duotone"></iconify-icon>${p.beds} Beds</div><div class="property-feature"><iconify-icon icon="solar:bath-bold-duotone"></iconify-icon>${p.baths} Baths</div><div class="property-feature"><iconify-icon icon="solar:ruler-angular-bold-duotone"></iconify-icon>${p.sqft} ft²</div></div></div></div>`).join('');
+  filterResultsEl.innerHTML=`<strong>${data.length}</strong> propert${data.length===1?'y':'ies'} found`;
+  initLazy();observeElements();
+}
+
+function renderActiveTags(){
+  const tags=[];
+  if(filterState.status!=='all')tags.push({label:filterState.status==='sale'?'For Sale':'For Rent',key:'status'});
+  filterState.types.forEach(t=>tags.push({label:t,key:'type-'+t}));
+  if(filterState.price){const[min,max]=filterState.price.split('-');const fmt=v=>v>=1e9?'₦'+(v/1e9)+'B':'₦'+(v/1e6)+'M';tags.push({label:(min==0?'Under ':fmt(Number(min))+' – ')+(max>=999999999?'₦1B+':fmt(Number(max))),key:'price'})}
+  if(filterState.beds>0)tags.push({label:filterState.beds+'+ Beds',key:'beds'});
+  if(filterState.location)tags.push({label:'"'+filterState.location+'"',key:'location'});
+  activeFiltersEl.innerHTML=tags.map(t=>`<span class="active-filter-tag">${t.label}<button onclick="removeTag('${t.key}')" aria-label="Remove filter">&times;</button></span>`).join('');
+}
+
+function removeTag(key){
+  if(key==='status'){filterState.status='all';document.querySelectorAll('#statusGroup .sidebar-toggle-btn').forEach(b=>b.classList.toggle('active',b.dataset.status==='all'))}
+  else if(key.startsWith('type-')){const v=key.slice(5);filterState.types=filterState.types.filter(t=>t!==v);document.querySelector(`#typeCheckboxes input[value="${v}"]`).checked=false}
+  else if(key==='price'){filterState.price='';document.getElementById('sidebarPrice').value='';document.getElementById('searchPrice').value=''}
+  else if(key==='beds'){filterState.beds=0;document.querySelectorAll('#bedsGroup .sidebar-toggle-btn').forEach(b=>b.classList.toggle('active',b.dataset.beds==='0'))}
+  else if(key==='location'){filterState.location='';document.getElementById('searchLocation').value=''}
+  applyAllFilters();
+}
+
+function initLazy(){const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const img=e.target;img.src=img.dataset.src;img.onload=()=>img.classList.add('loaded');obs.unobserve(img)}})},{rootMargin:'200px'});document.querySelectorAll('.lazy-card:not(.loaded)').forEach(img=>obs.observe(img))}
+
+const heroImg=document.getElementById('heroImg');setProgress(40);let siteRevealed=false;
+function revealSite(){if(siteRevealed)return;siteRevealed=true;renderProperties(properties);setProgress(100);setTimeout(()=>pageLoader.classList.add('hidden'),120);setTimeout(animateCounters,600)}
+heroImg.onload=function(){this.classList.add('loaded');setProgress(80);setTimeout(revealSite,60)};heroImg.onerror=revealSite;
+setTimeout(()=>{if(!siteRevealed)revealSite()},3000);
+
+let countersAnimated=false;
+function animateCounters(){if(countersAnimated)return;countersAnimated=true;document.querySelectorAll('.hero-stat-value[data-target]').forEach(el=>{const target=parseFloat(el.dataset.target);const prefix=el.dataset.prefix||'';const suffix=el.dataset.suffix||el.querySelector('span')?.textContent||'';const isFloat=target%1!==0;const duration=1800;const start=performance.now();function update(now){const p=Math.min((now-start)/duration,1);const eased=1-Math.pow(1-p,3);const current=target*eased;const display=isFloat?current.toFixed(1):Math.floor(current).toLocaleString();el.innerHTML=`${prefix}${display}<span>${suffix}</span>`;if(p<1)requestAnimationFrame(update)}requestAnimationFrame(update)})}
+
+function toggleFav(e,btn){e.stopPropagation();btn.classList.toggle('liked');const isLiked=btn.classList.contains('liked');btn.querySelector('iconify-icon').setAttribute('icon',isLiked?'solar:heart-bold':'solar:heart-linear');btn.setAttribute('aria-label',isLiked?'Remove from favorites':'Add to favorites');showGlobalToast(isLiked?'❤️ Added to favorites':'Removed from favorites')}
+
+const globalToast=document.getElementById('globalToast');let toastTimer;
+function showGlobalToast(msg){clearTimeout(toastTimer);globalToast.textContent=msg;globalToast.classList.add('show');toastTimer=setTimeout(()=>globalToast.classList.remove('show'),2500)}
+
+document.getElementById('statusGroup').addEventListener('click',e=>{const btn=e.target.closest('.sidebar-toggle-btn');if(!btn)return;document.querySelectorAll('#statusGroup .sidebar-toggle-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filterState.status=btn.dataset.status;applyAllFilters()});
+document.getElementById('typeCheckboxes').addEventListener('change',()=>{filterState.types=[...document.querySelectorAll('#typeCheckboxes input:checked')].map(c=>c.value);applyAllFilters()});
+document.getElementById('sidebarPrice').addEventListener('change',e=>{filterState.price=e.target.value;document.getElementById('searchPrice').value=e.target.value;applyAllFilters()});
+document.getElementById('bedsGroup').addEventListener('click',e=>{const btn=e.target.closest('.sidebar-toggle-btn');if(!btn)return;document.querySelectorAll('#bedsGroup .sidebar-toggle-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filterState.beds=parseInt(btn.dataset.beds);applyAllFilters()});
+document.getElementById('sidebarReset').addEventListener('click',()=>{filterState={status:'all',types:[],price:'',beds:0,location:'',searchType:'',searchPrice:''};document.querySelectorAll('#statusGroup .sidebar-toggle-btn').forEach(b=>b.classList.toggle('active',b.dataset.status==='all'));document.querySelectorAll('#typeCheckboxes input').forEach(c=>c.checked=false);document.getElementById('sidebarPrice').value='';document.querySelectorAll('#bedsGroup .sidebar-toggle-btn').forEach(b=>b.classList.toggle('active',b.dataset.beds==='0'));document.getElementById('searchLocation').value='';document.getElementById('searchType').value='';document.getElementById('searchPrice').value='';applyAllFilters();showGlobalToast('Filters cleared')});
+
+document.getElementById('searchBtn').addEventListener('click',()=>{filterState.location=document.getElementById('searchLocation').value.toLowerCase().trim();filterState.searchType=document.getElementById('searchType').value;filterState.price=document.getElementById('searchPrice').value;document.getElementById('sidebarPrice').value=filterState.price;document.querySelectorAll('#typeCheckboxes input').forEach(c=>c.checked=filterState.searchType===c.value);filterState.types=filterState.searchType?[filterState.searchType]:[];applyAllFilters();document.getElementById('properties').scrollIntoView({behavior:'smooth'})});
+document.getElementById('searchLocation').addEventListener('input',debounce(()=>{filterState.location=document.getElementById('searchLocation').value.toLowerCase().trim();applyAllFilters()},300));
+document.getElementById('searchType').addEventListener('change',e=>{filterState.searchType=e.target.value;filterState.types=e.target.value?[e.target.value]:[];document.querySelectorAll('#typeCheckboxes input').forEach(c=>c.checked=c.value===e.target.value);applyAllFilters()});
+document.getElementById('searchPrice').addEventListener('change',e=>{filterState.price=e.target.value;document.getElementById('sidebarPrice').value=e.target.value;applyAllFilters()});
+function debounce(fn,d){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),d)}}
+
+function applyAllFilters(){let f=[...properties];if(filterState.status!=='all')f=f.filter(p=>p.status===filterState.status);if(filterState.types.length)f=f.filter(p=>filterState.types.includes(p.type));if(filterState.price){const[min,max]=filterState.price.split('-').map(Number);f=f.filter(p=>p.price>=min&&p.price<=max)}if(filterState.beds>0)f=f.filter(p=>p.beds>=filterState.beds);if(filterState.location)f=f.filter(p=>p.location.toLowerCase().includes(filterState.location));renderProperties(f);renderActiveTags()}
+
+const sidebar=document.getElementById('sidebar');const sidebarOverlay=document.getElementById('sidebarOverlay');
+function openSidebar(){sidebar.classList.add('open');sidebarOverlay.classList.add('show');document.body.style.overflow='hidden'}
+function closeSidebar(){sidebar.classList.remove('open');sidebarOverlay.classList.remove('show');document.body.style.overflow=''}
+document.getElementById('btnFilterMobile').addEventListener('click',openSidebar);document.getElementById('sidebarClose').addEventListener('click',closeSidebar);sidebarOverlay.addEventListener('click',closeSidebar);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebar.classList.contains('open'))closeSidebar()});
+
+const themeToggle=document.getElementById('themeToggle');const html=document.documentElement;
+function getPreferredTheme(){const s=localStorage.getItem('prestige-theme');if(s)return s;return window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}
+function applyTheme(t){html.setAttribute('data-theme',t);localStorage.setItem('prestige-theme',t)}
+applyTheme(getPreferredTheme());
+themeToggle.addEventListener('click',()=>{const n=html.getAttribute('data-theme')==='dark'?'light':'dark';applyTheme(n);showGlobalToast(n==='dark'?'🌙 Dark mode enabled':'☀️ Light mode enabled')});
+window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',e=>{if(!localStorage.getItem('prestige-theme'))applyTheme(e.matches?'dark':'light')});
+
+const hamburger=document.getElementById('hamburger');const mobileMenu=document.getElementById('mobileMenu');
+function toggleMenu(){const isOpen=mobileMenu.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',isOpen);document.body.style.overflow=isOpen?'hidden':''}
+hamburger.addEventListener('click',toggleMenu);hamburger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleMenu()}});
+mobileMenu.querySelectorAll('.mobile-link[href]').forEach(l=>l.addEventListener('click',()=>{hamburger.classList.remove('active');mobileMenu.classList.remove('open');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileMenu.classList.contains('open'))toggleMenu()});
+
+const navbar=document.getElementById('navbar');const scrollTopBtn=document.getElementById('scrollTop');
+window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',scrollY>40);scrollTopBtn.classList.toggle('visible',scrollY>500)},{passive:true});
+scrollTopBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+document.querySelectorAll('.btn-nav-cta,.search-btn,.btn-submit,.btn-white,.btn-whatsapp').forEach(btn=>{btn.addEventListener('click',function(e){const ripple=document.createElement('span');ripple.classList.add('ripple');const rect=this.getBoundingClientRect();const size=Math.max(rect.width,rect.height);ripple.style.width=ripple.style.height=size+'px';ripple.style.left=(e.clientX-rect.left-size/2)+'px';ripple.style.top=(e.clientY-rect.top-size/2)+'px';this.appendChild(ripple);setTimeout(()=>ripple.remove(),600)})});
+
+function observeElements(){const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.06,rootMargin:'0px 0px -30px 0px'});document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el))}
+observeElements();
+
+const ctaImg=document.querySelector('.lazy-cta');
+if(ctaImg){const ctaObs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){ctaImg.onload=()=>ctaImg.classList.add('loaded');ctaObs.unobserve(ctaImg)}},{rootMargin:'300px'});ctaObs.observe(ctaImg)}
+
+const contactForm=document.getElementById('contactForm');const formToast=document.getElementById('formToast');const btnSubmit=document.getElementById('btnSubmit');
+contactForm.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('formName').value.trim();const email=document.getElementById('formEmail').value.trim();if(!name){shakeField('formName');return}if(!email||!email.includes('@')){shakeField('formEmail');return}btnSubmit.classList.add('sending');setTimeout(()=>{btnSubmit.classList.remove('sending');contactForm.reset();formToast.className='form-toast';formToast.innerHTML='<iconify-icon icon="solar:check-circle-bold"></iconify-icon>Thank you! We\'ll respond within 24 hours.';setTimeout(()=>{formToast.classList.add('hide');setTimeout(()=>{formToast.className='';formToast.innerHTML=''},300)},5000)},1200)});
+function shakeField(id){const el=document.getElementById(id);el.style.borderColor='var(--danger)';el.style.animation='none';el.offsetHeight;el.style.animation='shake .4s ease';el.focus();setTimeout(()=>{el.style.borderColor='';el.style.animation=''},1500)}
+const shakeStyle=document.createElement('style');shakeStyle.textContent='@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}';document.head.appendChild(shakeStyle);
+</script>
+</body>
+</html>
